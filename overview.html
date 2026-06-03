@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vadosa — Project Overview</title>
+<style>
+  :root {
+    --bg: #ffffff; --bg-elev: #f6f8fa; --bg-card: #ffffff;
+    --border: #d1d9e0; --border-muted: #d8dee4;
+    --text: #1f2328; --text-dim: #656d76; --link: #0969da;
+    --accent-red: #cf222e; --accent-blue: #0969da; --accent-purple: #8250df;
+    --accent-gold: #9a6700; --accent-green: #1a7f37; --code-bg: #f6f8fa;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+  header.top { border-bottom: 1px solid var(--border); padding: 32px 40px 24px; background: var(--bg-elev); }
+  header.top h1 { margin: 0 0 6px; font-size: 28px; font-weight: 600; letter-spacing: -0.3px; color: var(--text); }
+  header.top .tagline { color: var(--text-dim); font-size: 14px; }
+  .layout { display: grid; grid-template-columns: 260px 1fr; max-width: 1280px; margin: 0 auto; gap: 0; }
+  nav.toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 24px 12px 24px 24px; border-right: 1px solid var(--border); font-size: 13px; background: var(--bg); }
+  nav.toc h2 { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-dim); }
+  nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+  nav.toc li { counter-increment: toc; margin: 1px 0; }
+  nav.toc a { display: block; padding: 5px 10px; color: var(--text); text-decoration: none; border-radius: 6px; border-left: 2px solid transparent; }
+  nav.toc a::before { content: counter(toc, decimal-leading-zero) "  "; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  nav.toc a:hover { background: var(--bg-elev); color: var(--link); border-left-color: var(--link); }
+  main { padding: 32px 40px 80px; min-width: 0; }
+  section { margin-bottom: 40px; }
+  section h2 { margin: 0 0 14px; font-size: 24px; font-weight: 600; color: var(--text); border-bottom: 1px solid var(--border-muted); padding-bottom: 8px; }
+  section h3 { margin: 22px 0 8px; font-size: 16px; font-weight: 600; color: var(--text); }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin: 4px 0; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+  code { background: rgba(175, 184, 193, 0.2); padding: 0.2em 0.4em; border-radius: 6px; font-size: 85%; }
+  pre { background: var(--code-bg); border: 1px solid var(--border-muted); border-radius: 6px; padding: 16px; overflow-x: auto; line-height: 1.45; }
+  pre code { background: none; padding: 0; color: var(--text); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 14px; border: 1px solid var(--border-muted); border-radius: 6px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 14px; border-bottom: 1px solid var(--border-muted); }
+  tr:last-child td { border-bottom: none; }
+  th { color: var(--text); font-weight: 600; font-size: 13px; background: var(--bg-elev); border-bottom: 1px solid var(--border); }
+  tbody tr:nth-child(2n) { background: rgba(234, 238, 242, 0.4); }
+  tbody tr:hover { background: rgba(208, 215, 222, 0.32); }
+  .pill { display: inline-block; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 20px; border: 1px solid; }
+  .pill.common    { color: var(--text-dim);     border-color: var(--text-dim);     background: rgba(101, 109, 118, 0.08); }
+  .pill.uncommon  { color: var(--accent-green);  border-color: var(--accent-green);  background: rgba(26, 127, 55, 0.08); }
+  .pill.rare      { color: var(--accent-blue);   border-color: var(--accent-blue);   background: rgba(9, 105, 218, 0.08); }
+  .pill.legendary { color: var(--accent-purple); border-color: var(--accent-purple); background: rgba(130, 80, 223, 0.08); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 4px 0 18px; }
+  .card { background: var(--bg-card); border: 1px solid var(--border-muted); border-radius: 6px; padding: 14px 16px; }
+  .card h4 { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--text); }
+  .card .sub { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; font-weight: 600; }
+  .callout { border-left: 3px solid var(--accent-blue); background: rgba(9, 105, 218, 0.06); padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 12px 0; font-size: 14px; color: var(--text); }
+  .callout strong { color: var(--text); }
+  footer { text-align: center; padding: 24px; color: var(--text-dim); font-size: 12px; border-top: 1px solid var(--border); background: var(--bg-elev); }
+  footer .build { color: var(--text); font-family: ui-monospace, monospace; font-weight: 600; }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.toc { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 16px 24px; }
+    nav.toc ol { display: flex; flex-wrap: wrap; gap: 4px; }
+    nav.toc li { margin: 0; }
+    main { padding: 24px 20px 60px; }
+    header.top { padding: 20px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>VADOSA</h1>
+  <div class="tagline">Hex-tile bag-builder roguelike (Azul × Balatro) · Godot 4.6 · GL Compatibility · C# + GDScript hybrid · Mobile-first</div>
+</header>
+
+<div class="layout">
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#build">Build &amp; Run</a></li>
+      <li><a href="#scene-flow">Scene Flow</a></li>
+      <li><a href="#autoloads">Autoloads</a></li>
+      <li><a href="#loop">Gameplay Loop</a></li>
+      <li><a href="#scoring">Scoring</a></li>
+      <li><a href="#patterns">Pattern Lines &amp; Wall</a></li>
+      <li><a href="#relics">Relics</a></li>
+      <li><a href="#modifiers">Wall Modifiers</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#upgrades">Proposed Upgrades</a></li>
+      <li><a href="#juice">Juice &amp; Feel</a></li>
+      <li><a href="#shaders">Shaders</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#perf">Performance</a></li>
+      <li><a href="#render">Rendering</a></li>
+      <li><a href="#input">Input</a></li>
+      <li><a href="#files">File Map</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>
+        <strong>Vadosa</strong> (assembly name; project folder is "Azulatro") is a roguelike bag-builder that fuses
+        <em>Azul</em>'s tile-drafting pattern-line discipline with <em>Balatro</em>'s escalating-blind structure and
+        relic shop. Players draft coloured shards from 6 cutting tables onto a 6-line pyramid, then resolve completed
+        lines onto a 6×6 hex wall. Each placement scores on three axes (rows, columns, antidiagonals) plus an
+        all-pyramid-full <em>Vadosa</em> bonus. There is no fixed round cap — runs escalate until a draft target is missed.
+      </p>
+      <div class="cards">
+        <div class="card"><div class="sub">Engine</div><h4>Godot 4.6 (Mono)</h4>GL Compatibility renderer · landscape mobile</div>
+        <div class="card"><div class="sub">Assembly</div><h4>Vadosa</h4>see <code>Vadosa.csproj</code> (.NET 8)</div>
+        <div class="card"><div class="sub">Codebase</div><h4>Hybrid C# + GDScript</h4>49 .cs + 6 deliberate .gd files</div>
+        <div class="card"><div class="sub">Viewport</div><h4>1280×720 landscape</h4><code>canvas_items</code> stretch</div>
+        <div class="card"><div class="sub">Entry scene</div><h4>scenes/main.tscn</h4>UIManager fires <code>start_new_run()</code> immediately — no main menu</div>
+        <div class="card"><div class="sub">Bag</div><h4>120 shards</h4>6 colors × 20 (mostly conserved across run)</div>
+      </div>
+    </section>
+
+    <section id="build">
+      <h2>Build &amp; Run</h2>
+      <pre><code>dotnet build Vadosa.csproj            # ~2 s incremental
+godot --path .                        # open editor
+./run_android.sh                      # bash; headless export + adb install
+GODOT=/path/to/Godot ADB=/path/to/adb DEVICE=&lt;serial&gt; \
+  PRESET="Android" BUILD_MODE=release LOGCAT=1 ./run_android.sh</code></pre>
+      <div class="callout">
+        <strong>Mono templates required:</strong> standard Godot 4.6 templates are insufficient — Android export
+        depends on the Mono variant. APK output: <code>build/android/vadosa-{debug|release}.apk</code>.
+      </div>
+      <div class="callout">
+        <strong>C#/GDScript naming rule:</strong> all C# autoload classes are suffixed <code>…Node</code>
+        (<code>GameManagerNode</code>, <code>DraftManagerNode</code>, etc.) so <code>[GlobalClass]</code> does not shadow
+        GDScript lookups of the autoload name. Non-negotiable for the hybrid codebase.
+      </div>
+    </section>
+
+    <section id="scene-flow">
+      <h2>Scene Flow</h2>
+      <p>Single-scene game. <code>UIManager._ready()</code> immediately calls <code>GameManager.start_new_run()</code>.</p>
+      <p>State machine (GDScript <code>GameState.Type</code> enum, integer values preserved from an older slot layout):</p>
+      <ul>
+        <li><code>DRAFT = 1</code> — pattern lines, cutting tables, wall visible; <code>DraftPanel</code> handles picks.</li>
+        <li><code>SHOP = 3</code> — 7 relic offerings in a zig-zag hex strip; Continue advances rounds.</li>
+        <li><code>GAME_OVER = 5</code> — run terminus.</li>
+      </ul>
+      <p>Scenes in <code>scenes/</code>: <code>main.tscn</code> (root with SubViewport, HUD, DraftPanel, ShopPanel, GameOverPanel), <code>grid_cell.tscn</code>, <code>fish_school.tscn</code>, <code>marble_background.tscn</code>, <code>water_background.tscn</code>.</p>
+    </section>
+
+    <section id="autoloads">
+      <h2>Autoloads</h2>
+      <table>
+        <thead><tr><th>Autoload</th><th>Role</th><th>Key state</th></tr></thead>
+        <tbody>
+          <tr><td><code>GameManager</code></td><td>State machine, round counter, currency, draft resolution</td><td><code>current_round</code>, <code>current_state</code>, <code>currency</code>, <code>config</code> (GameConfig resource)</td></tr>
+          <tr><td><code>DraftManager</code></td><td>Cutting tables (6, 4 shards each), pattern lines pyramid, removal flags</td><td><code>removed_tables[]</code>, <code>drafts_remaining</code>, <code>pattern_line_manager</code></td></tr>
+          <tr><td><code>BagManager</code></td><td>Bag + separate discard; Fisher-Yates shuffle. Reshuffles discard when bag empties.</td><td><code>_bag</code>, <code>_discard</code></td></tr>
+          <tr><td><code>ScoreManager</code></td><td>Live score, combo counter, global multiplier, breakdown</td><td><code>current_score</code>, <code>combo_count</code>, <code>global_multiplier</code></td></tr>
+          <tr><td><code>RelicManager</code></td><td>Rarity-weighted relic draw, owned set, current 7 offerings</td><td><code>current_offerings[]</code>, <code>owned_relics</code>, <code>RELIC_PATHS</code> (explicit load list)</td></tr>
+          <tr><td><code>WallModifierManager</code></td><td>Per-cell <code>WallModifier</code> stacks keyed by <code>Vector2i(row, col)</code></td><td><code>_modifiers</code> dict, <code>on_tile_placed</code> hook</td></tr>
+          <tr><td><code>DebugLog</code></td><td>In-game log capture (Android can't <code>adb logcat</code> easily)</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p>Score/combo/multiplier clear per-draft or per-round via <code>clear_score()</code> / <code>reset()</code>. Relics + wall modifiers persist until <code>start_new_run()</code>.</p>
+    </section>
+
+    <section id="loop">
+      <h2>Gameplay Loop</h2>
+      <p>The draft phase runs the loop. Each tick the player commits one placement; commits cascade only at end-of-draft.</p>
+      <ol>
+        <li><code>DraftManager._start_new_draft()</code> refills 6 cutting tables, clears <code>removed_tables</code>, resets <code>drafts_from_table</code>.</li>
+        <li>Player <code>_select_from_table(table_idx, color)</code> highlights that colour group. Valid pattern-line slots light up — must pass <code>can_fit</code> + <code>row_wall_has_color</code> (each colour appears ≤1× per wall row).</li>
+        <li>Clicking a target slot calls <code>_place_in_line()</code> → <code>DraftManager.draft_from_table()</code>: pops table atomically, spills remainder to next non-removed table (or discard).</li>
+        <li>Auto-ends when <code>drafts_from_table == factory_count (6)</code>, or no viable placement exists.</li>
+        <li><strong>Resolution</strong> (<code>GameManager.end_draft()</code> coroutine):
+          <ul>
+            <li><em>Vadosa check</em>: if every pattern line is at capacity, award <code>100 × global_multiplier</code> + centred "VADOSA!" float + gold flash + heavy shake (1.0 s).</li>
+            <li>Per line: emit <code>line_resolved</code> (UI spawns <code>TileFlyer</code>); place tile on wall via <code>GridManager.place_tile</code>; score placement; check row/col/antidiag completions; route <code>count − 1</code> siblings to discard. 0.15 s stagger between placements.</li>
+            <li>Await all <code>flight_finished</code> signals (3.0 s safety timeout).</li>
+            <li>Emit <code>draft_scoring_complete(breakdown)</code> with per-term totals (Placement / Line Bonus / Vadosa).</li>
+          </ul>
+        </li>
+        <li>Branch: score ≥ target → SHOP · <code>drafts_remaining ≤ 0</code> → GAME_OVER · otherwise decrement drafts and stay in DRAFT (score persists).</li>
+      </ol>
+    </section>
+
+    <section id="scoring">
+      <h2>Scoring</h2>
+      <pre><code>placement_final = total_points × (base_mult + adj_mult_bonus + cell_mult_bonus) × global_mult
+
+  total_points       = adjacency_count × base_points
+  adjacency_count    = 1 + Σ(consecutive filled neighbours on 3 hex axes)
+  base_points        = 10 + WallModifierManager.get_base_points_bonus(row, col)
+  base_mult          = 1.0 (fixed, legacy field)
+  adj_mult_bonus     = RelicManager.get_adjacency_mult_bonus()     # Placement +2 Mult: +2 per copy
+  cell_mult_bonus    = WallModifierManager.get_score_mult_bonus(row, col)
+  global_mult        = 1.0 (reserved; no current mechanic modifies it permanently)
+
+line_bonus  = length × 5.0 × (1.0 + line_mult_bonus)
+vadosa_bonus = 100 × global_mult                                   # once per draft if pyramid full</code></pre>
+      <h3>Three scoring axes</h3>
+      <ul>
+        <li><strong>Rows</strong>: 6 colours, one per row, length 6.</li>
+        <li><strong>Columns</strong>: 6 colours, one per column, length 6.</li>
+        <li><strong>Antidiagonals</strong>: 11 in total (sum of row+col indices), variable length 1..6.</li>
+      </ul>
+      <p>All three share the same line-completion formula but with different lengths.</p>
+      <h3>Combo multiplier</h3>
+      <p>
+        <code>ScoreManager.combo_count</code> increments per placement within a draft. Used by relic
+        <em>Tracadolç</em> (Rare, +0.5 × combo to placement multiplier). Resets on <code>clear_score()</code> unless
+        <em>Counterweight</em> (<code>COMBO_DECAY_PROTECT</code>) is owned. Not shown as a persistent HUD pill — appears
+        only in the post-draft breakdown popup.
+      </p>
+    </section>
+
+    <section id="patterns">
+      <h2>Pattern Lines &amp; Wall</h2>
+      <h3>Pyramid</h3>
+      <p>
+        6 lines, capacities 1..6. <strong>Placement is all-or-nothing</strong>: <code>PatternLine.can_fit(color, count)</code>
+        requires all tiles fit — overflow to "floor" is not allowed. Relics <em>Cimal</em>, <em>Diadema</em>, <em>Pòrtic</em>
+        shrink specific row capacities at the next round start.
+      </p>
+      <h3>Wall (6×6 hex grid)</h3>
+      <ul>
+        <li>Placement formula: <code>col = (color_idx + row) % grid_size</code> (inherited from Azul).</li>
+        <li>Ghost colour formula: <code>ALL_COLORS[(c − r + grid_size) % grid_size]</code>.</li>
+        <li>Wall-row repeat rule: each colour appears ≤1× per row, enforced by <code>GameManager.row_wall_has_color()</code>.</li>
+      </ul>
+      <h3>Wild tiles</h3>
+      <p>
+        Uncommon relics (<em>+5 Wild Shards</em>, <em>First Draw Wild</em>) seed wilds. Wilds ride with their drafted colour
+        but are excluded from <code>ALL_COLORS</code> iteration. On line completion they're discarded as wilds, never
+        duplicating colour. The 1-capacity top line structurally rejects wild-bearing drafts.
+      </p>
+    </section>
+
+    <section id="relics">
+      <h2>Relics</h2>
+      <p>
+        7 offerings per shop visit in a zig-zag hex strip (indices 0/2/4/6 top, 1/3/5 bottom). Rarity-weighted draw
+        from <code>resources/items/relics/*.tres</code> loaded by the explicit <code>RelicManagerNode.RELIC_PATHS</code> list.
+      </p>
+      <table>
+        <thead><tr><th>Rarity</th><th>Weight</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill common">Common</span></td><td>70</td><td>5</td></tr>
+          <tr><td><span class="pill uncommon">Uncommon</span></td><td>22</td><td>7</td></tr>
+          <tr><td><span class="pill rare">Rare</span></td><td>7</td><td>10</td></tr>
+          <tr><td><span class="pill legendary">Legendary</span></td><td>1</td><td>15</td></tr>
+        </tbody>
+      </table>
+      <p>Starting currency = 10, +5 per round clear.</p>
+      <h3>Categories (40+ relics in MVP pool)</h3>
+      <table>
+        <thead><tr><th>Category</th><th>Examples</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td>Colour boosts</td><td>Cobalt +5, Amber +5 (6 total)</td><td><code>BOOST_COLOR</code> → attach BONUS_BASE_POINTS=5 to all 6 cells of that colour</td></tr>
+          <tr><td>Scoring mult</td><td>Placement +2 Mult, Line +2 Mult</td><td>Per-event additive multiplier</td></tr>
+          <tr><td>Wall modifiers</td><td>Random/Chosen ×2/×3 Score, +$2/+$3, Random/Chosen Infection</td><td>Attach modifier to a cell</td></tr>
+          <tr><td>Pacing</td><td>+1 Draft per Round, Auto-Place 2/4</td><td>Slot capacity + auto-place per draft</td></tr>
+          <tr><td>Wilds</td><td>+5 Wild Shards, First Draw Wild</td><td>Seed wilds into discard</td></tr>
+          <tr><td>Pyramid</td><td>Shrink Bottom Row to 4</td><td>Reduce specific line capacity</td></tr>
+          <tr><td>Combo</td><td>Tracadolç</td><td>+0.5 × combo on placement mult</td></tr>
+          <tr><td>Wall infection</td><td>Random/Chosen Infection</td><td>Spread SCORE_MULT to filled neighbours on first trigger</td></tr>
+          <tr><td>Legendary</td><td>Refracció</td><td>Mirror placements at <code>(grid_size−1−r, grid_size−1−c)</code> — unique, breaks tile conservation</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="modifiers">
+      <h2>Wall Modifiers</h2>
+      <p>Per-cell stacks living on the grid itself (not on relics). <code>WallModifierManager</code> is the source of truth; relics just attach modifiers on purchase.</p>
+      <table>
+        <thead><tr><th>Modifier</th><th>Magnitude</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td><code>SCORE_MULT</code></td><td>1.0 = ×2</td><td>Read during placement multiplier</td></tr>
+          <tr><td><code>BONUS_BASE_POINTS</code></td><td>5 typical</td><td>Added to <code>base_points</code> per placement</td></tr>
+          <tr><td><code>BONUS_MONEY</code></td><td>2–5</td><td>Shillings awarded on placement</td></tr>
+          <tr><td><code>INFECTION</code></td><td>1.0</td><td>Spreads SCORE_MULT to filled neighbours on first trigger</td></tr>
+          <tr><td><code>IGNITE</code></td><td>1.0</td><td>Re-emits placement scoring for each already-filled neighbour (Espurnejant)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="shop">
+      <h2>Shop</h2>
+      <p>Entered on round clear. <code>ShopPanel</code> shows 49 relics as hex icons with a detail pane below. Buy button enables if affordable.</p>
+      <ul>
+        <li><code>BOOST_COLOR</code> → <code>WallModifierManager.attach(BONUS_BASE_POINTS)</code> to 6 cells of target colour.</li>
+        <li><code>PLACE_MODIFIER_CHOSEN</code> → <code>WallSlotPicker</code> awaits cell pick; Esc refunds.</li>
+        <li><code>PLACE_MODIFIER_RANDOM</code> → randomly pick wall cell, attach.</li>
+        <li><code>GRANT_WILD_TILES</code> → <code>BagManager.add_to_discard(wilds)</code>.</li>
+        <li><code>PURGE_COLOR</code> → <code>ColorPicker_Modal</code> awaits colour pick, removes N shards from bag/discard.</li>
+      </ul>
+      <h3>Recent shop additions</h3>
+      <ul>
+        <li><strong>Tracadolç</strong> (<span class="pill rare">Rare</span>) — combo-driven placement multiplier.</li>
+        <li><strong>Espurnejant</strong> / <strong>Pyrelight</strong> — IGNITE modifier on random / chosen cell.</li>
+        <li><strong>Refracció</strong> (<span class="pill legendary">Legendary</span>) — auto-mirror placements (Cobalt + Emerald only due to hex math quirk).</li>
+        <li><strong>Espurgador</strong> — permanent shard removal from bag (colour picker).</li>
+      </ul>
+    </section>
+
+    <section id="upgrades">
+      <h2>Proposed Upgrades</h2>
+      <p>15 ideas in <code>new_upgrades.md</code>, mostly unimplemented:</p>
+      <ul>
+        <li><strong>Counterweight</strong> · <code>COMBO_DECAY_PROTECT</code> — preserve combo across drafts (implemented).</li>
+        <li><strong>Wide Table</strong> — tables draw 5 shards instead of 4.</li>
+        <li><strong>Almsgiver</strong> — +0.5 mult while currency ≥ 20.</li>
+        <li><strong>Lantern-Keeper</strong> — +0.1 mult per empty pattern line.</li>
+        <li><strong>Tithing Coin</strong> — +1 currency per line completion.</li>
+        <li><strong>Antidiagonal Lens</strong> — antidiags scored as +2 longer.</li>
+        <li><strong>Almanac</strong> — 8 shop offerings instead of 7.</li>
+        <li><strong>Aurifex</strong> — 10% of line bonus paid as currency.</li>
+        <li><strong>Hourglass</strong> — +1 draft when Vadosa triggers.</li>
+        <li><strong>Vintner's Press</strong> — duplicate remainders spilled to next table.</li>
+      </ul>
+    </section>
+
+    <section id="juice">
+      <h2>Juice &amp; Feel</h2>
+      <p>5 phases shipped per <code>juice.md</code>.</p>
+      <div class="cards">
+        <div class="card"><div class="sub">Phase 1</div><h4>Emerald-cut hexes</h4>Three nested polygons with light/dark bands, polyline ridges, top-edge highlight. CPU-only — no shader risk on GL Compatibility.</div>
+        <div class="card"><div class="sub">Phase 2</div><h4>Flick-and-snap placement</h4><code>TileFlyer</code> animates shards 0.25 s ease-out cubic + scale punch (1 → 1.15 → 1). <code>end_draft()</code> awaits all <code>flight_finished</code>.</div>
+        <div class="card"><div class="sub">Phase 3</div><h4>Score popups + count-up</h4><code>FloatText</code> per placement/line, <code>BreakdownPopup</code> at end-of-draft, <code>ScoreRoller</code> HUD ticker. Spine signal: <code>points_awarded(term, context)</code>.</div>
+        <div class="card"><div class="sub">Phase 4</div><h4>Draft polish</h4>HexagonTile punch-scale on select (1 → 1.14 → 1, 0.16 s); slot pop-in stagger; dimmed unviable groups.</div>
+        <div class="card"><div class="sub">Phase 5</div><h4>Screen effects</h4><code>ScreenEffects</code> drives 8-sample shake + ColorRect flash. Line length 1..6 → 2..10 px amplitude, 0.08..0.25 s. SHOP gold flash, GAME_OVER red flash + heavier shake.</div>
+        <div class="card"><div class="sub">Not yet</div><h4>Open work</h4>Shop/boss/victory juice, audio, combo-meter HUD pill.</div>
+      </div>
+    </section>
+
+    <section id="shaders">
+      <h2>Shaders</h2>
+      <table>
+        <thead><tr><th>Shader</th><th>Purpose</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td><code>water.gdshader</code> (4.5 KB)</td><td>Full-viewport water with animated ripples (<code>MAX_RIPPLES=8</code>)</td><td>Hot path on mobile. ~921k frags × 8. Early-out on active ripple count. Plan: reduce to 4, add radius cull, half-res subviewport.</td></tr>
+          <tr><td><code>marble.gdshader</code> (4.1 KB)</td><td>Background marble, animated by TIME × speed. 3× <code>pow()</code> per fragment</td><td>Second hottest fullscreen pass. Candidate for pre-baked <code>NoiseTexture2D</code>.</td></tr>
+          <tr><td><code>hexagon_gem.gdshader</code> (3.1 KB)</td><td>SDF gem look — reverted on Android (GL Compatibility issue). Fallback: layered <code>_draw</code> polygons.</td><td>—</td></tr>
+          <tr><td><code>stained_glass.gdshader</code> (1.5 KB)</td><td>Legacy flat hex fill + border</td><td>Unused</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="resources">
+      <h2>Resources</h2>
+      <table>
+        <thead><tr><th>Folder</th><th>Contents</th></tr></thead>
+        <tbody>
+          <tr><td><code>configs/</code></td><td><code>default_game_config.tres</code> — grid_size=6, factory_count=6, shards_per_factory=4, base_drafts_per_round=5, pattern_line_count=6, starting_currency=10, currency_per_clear=5, base_illumination_target=100</td></tr>
+          <tr><td><code>items/relics/</code></td><td>~40 <code>.tres</code> Relic resources. Loaded by explicit <code>RELIC_PATHS</code> list — no directory scan.</td></tr>
+          <tr><td><code>fonts/</code></td><td>Default font TTF</td></tr>
+          <tr><td><code>icons/</code></td><td>UI decoration icons</td></tr>
+          <tr><td><code>themes/</code></td><td>Theme resources</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="perf">
+      <h2>Performance Architecture</h2>
+      <p>Audit health <strong>7.5/10</strong> per <code>PERFORMANCE_AUDIT.md</code>. Mobile-dominant cost is fullscreen shaders.</p>
+      <div class="cards">
+        <div class="card"><div class="sub">P1 · highest</div><h4>Water shader</h4>MAX_RIPPLES=8 × 921k fragments. Reduce to 4, add radius cull, render at half-res.</div>
+        <div class="card"><div class="sub">P1</div><h4>FishSchool allocations</h4><code>new Vector2[]</code> per frame in <code>_update_boids</code> / <code>_draw_scaled_polygon</code>. Pre-allocate scratch buffers.</div>
+        <div class="card"><div class="sub">P1 · 2–3 hrs</div><h4>UI spawner pools</h4><code>TileFlyer</code>, <code>FloatText</code> spawned per event without pooling. Add ring pools.</div>
+        <div class="card"><div class="sub">P2</div><h4>Marble shader</h4>Three <code>pow()</code> per fragment. Bake to texture if static.</div>
+        <div class="card"><div class="sub">P2</div><h4>GridCell churn</h4>~49 cells <code>new RoseWindow()</code>'d per round transition.</div>
+        <div class="card"><div class="sub">In place</div><h4>Already good</h4><code>HexagonTile._draw</code> gates redraws via state hash. <code>FishSchool</code> uses fixed-cell spatial grid. No physics; no per-frame allocations in hot loops.</div>
+      </div>
+    </section>
+
+    <section id="render">
+      <h2>Rendering</h2>
+      <ul>
+        <li><strong>GL Compatibility</strong> renderer (mobile-friendly, no modern features).</li>
+        <li><strong>Hex rendering</strong>: <code>HexagonTile : Control</code> draws pointy-top hex via <code>_Draw</code> (polygon + polyline). Custom <code>_minimum_size</code>.</li>
+        <li><strong>Wall layout</strong>: <code>HexGridLayout.WallCellX</code> for parallelogram offset; <code>GhostColorIndex</code> for empty-cell colour.</li>
+        <li><strong>Background stack</strong>: <code>WaterBackground</code> (shader) → <code>FishSchool</code> (16 fish, ~22 polys ea., boid sim) → <code>marble_background</code> (shader + pre-baked noise) → <code>shadow_layer</code> (drop-shadow erosion). <em>Three fullscreen passes — dominant mobile cost.</em></li>
+      </ul>
+    </section>
+
+    <section id="input">
+      <h2>Input</h2>
+      <p>Mostly mouse/touch through <code>Control._GuiInput</code> / <code>GuiInput</code> signals; no custom <code>_Input</code> handlers.</p>
+      <pre><code>[input]
+ui_accept, ui_select, ui_cancel, ui_focus_next, ui_focus_prev   # standard
+mouse_cursor = res://assets/ui/cursors/cursorGauntlet_bronze.png</code></pre>
+    </section>
+
+    <section id="files">
+      <h2>File Map</h2>
+      <table>
+        <thead><tr><th>Path</th><th>Contents</th></tr></thead>
+        <tbody>
+          <tr><td><code>scripts/core/</code></td><td>GameManagerNode (~350 lines), GameConfig, GlassCode, AsyncEx</td></tr>
+          <tr><td><code>scripts/drafting/</code></td><td>DraftManagerNode, BagManagerNode, CuttingTable, PatternLine[Manager]</td></tr>
+          <tr><td><code>scripts/grid/</code></td><td>GridManager, RoseWindow (hex-grid logic), GridCell</td></tr>
+          <tr><td><code>scripts/scoring/</code></td><td>ScoreManagerNode (~200 lines), AdjacencyScorer (3-axis hex math)</td></tr>
+          <tr><td><code>scripts/shop/</code></td><td>RelicManagerNode (~200 lines), Relic, WallModifier[Manager]</td></tr>
+          <tr><td><code>scripts/ui/</code></td><td>UIManager, DraftPanel (~600 lines), ShopPanel, HexagonTile, HexGridLayout, WallBadgeRenderer, WallSlotPicker, …</td></tr>
+          <tr><td><code>scripts/ui/effects/</code></td><td>FloatText, TileFlyer, WallTileFlyer, BreakdownPopup, ScreenEffects, FallingCoin[Manager]</td></tr>
+          <tr><td><code>scripts/*.gd</code></td><td>6 deliberate GDScript: glass_color, game_state, relic_effect, shadow_layer, marble_background, BakeMarbleNoise (editor tool)</td></tr>
+          <tr><td><code>shaders/</code></td><td>water · marble · hexagon_gem · stained_glass (.gdshader)</td></tr>
+          <tr><td><code>resources/</code></td><td>configs, items/relics (~40), fonts, icons, themes</td></tr>
+          <tr><td><code>scenes/</code></td><td>main, grid_cell, fish_school, marble_background, water_background</td></tr>
+          <tr><td>Design docs</td><td><code>CLAUDE.md</code> · <code>scoring.md</code> · <code>shop.md</code> · <code>juice.md</code> · <code>relic_ideas.md</code> · <code>new_upgrades.md</code> · <code>to_do.md</code> · <code>PERFORMANCE_AUDIT.md</code> · <code>catalog.html</code></td></tr>
+          <tr><td>Build</td><td><code>Vadosa.csproj</code> · <code>Vadosa.sln</code> · <code>run_android.sh</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <span class="build">Vadosa</span> · Godot 4.6 Mono · GL Compatibility · Azul × Balatro × hex
+</footer>
+
+</body>
+</html>

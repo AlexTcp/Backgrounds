@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vadosa Relic Catalog</title>
+<style>
+  :root {
+    --bg: #14171c;
+    --panel: #1d2128;
+    --panel-2: #262b34;
+    --ink: #e8eaed;
+    --ink-dim: #9aa1ac;
+    --ink-faint: #6a7280;
+    --border: #2f3540;
+    --common: #6c757d;
+    --uncommon: #5aa15a;
+    --rare: #4d83c4;
+    --legendary: #9b6cd0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 24px 32px 12px; border-bottom: 1px solid var(--border); }
+  header h1 { margin: 0 0 4px; font-size: 22px; font-weight: 600; letter-spacing: 0.02em; }
+  header p { margin: 0; color: var(--ink-dim); font-size: 13px; }
+  .totals { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .totals .pill { background: var(--panel); border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; color: var(--ink-dim); }
+  .totals .pill b { color: var(--ink); font-weight: 600; }
+  main { padding: 24px 32px 64px; }
+  .group { margin-top: 28px; }
+  .group h2 { margin: 0 0 12px; font-size: 14px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-dim); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .relic { background: var(--panel); border: 1px solid var(--border);
+    border-left: 4px solid var(--border); border-radius: 6px; padding: 14px 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2); display: flex; flex-direction: column; gap: 10px; }
+  .relic.r0 { border-left-color: var(--common); }
+  .relic.r1 { border-left-color: var(--uncommon); }
+  .relic.r2 { border-left-color: var(--rare); }
+  .relic.r3 { border-left-color: var(--legendary); }
+  .title { display: flex; align-items: baseline; gap: 8px; justify-content: space-between; }
+  .name { font-size: 16px; font-weight: 600; }
+  .basename { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11px; color: var(--ink-faint); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11px;
+    padding: 3px 8px; border-radius: 999px; background: var(--panel-2);
+    color: var(--ink-dim); border: 1px solid var(--border); }
+  .chip.rarity { color: var(--ink); font-weight: 600; }
+  .chip.r0 { background: rgba(108, 117, 125, 0.18); border-color: var(--common); }
+  .chip.r1 { background: rgba(90, 161, 90, 0.18); border-color: var(--uncommon); }
+  .chip.r2 { background: rgba(77, 131, 196, 0.18); border-color: var(--rare); }
+  .chip.r3 { background: rgba(155, 108, 208, 0.18); border-color: var(--legendary); }
+  .chip code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11px; color: var(--ink); }
+  .swatch { width: 10px; height: 10px; border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.18) inset; }
+  .swatch.wild { background: linear-gradient(135deg, #f4f4f4 0%, #cfd2d6 100%);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.6) inset; }
+  .desc { color: var(--ink); font-size: 13px; }
+  .mod { background: var(--panel-2); border: 1px dashed var(--border);
+    border-radius: 4px; padding: 8px 10px; font-size: 12px; color: var(--ink-dim);
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .mod .glyph { font-size: 16px; color: var(--ink); width: 22px; text-align: center; }
+  .mod code { color: var(--ink); }
+  .icon { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 10px; color: var(--ink-faint); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vadosa Relic Catalog</h1>
+  <p>Snapshot of <code>resources/items/relics/*.tres</code>. Regenerate manually when relics change.</p>
+  <div class="totals" id="totals"></div>
+</header>
+<main id="root"></main>
+
+<script type="application/json" id="relics-data">
+{
+  "relics": [
+    {"basename":"almanac.tres","relic_name":"Almanac","description":"The shop displays 1 extra relic offering. Stacks per copy.","rarity":2,"effect_type":18,"magnitude":1.0,"target_color":0,"line_index":-1,"icon":"res://resources/icons/fontawesome/almanac.svg"},
+    {"basename":"almsgiver.tres","relic_name":"Almsgiver","description":"While you hold 20+ shillings, your global score multiplier reads +0.5. Drops if you spend below the threshold.","rarity":2,"effect_type":14,"magnitude":0.5,"target_color":0,"line_index":-1,"icon":"res://resources/icons/fontawesome/almsgiver.svg"},
+    {"basename":"amber_dawn.tres","relic_name":"Amber +5","description":"+5 base points to every Amber placement, for the rest of the run. Stacks with additional copies.","rarity":0,"effect_type":0,"magnitude":1.0,"target_color":2,"icon":"res://resources/icons/fontawesome/amber_dawn.svg"},
+    {"basename":"antidiagonal_lens.tres","relic_name":"Antidiagonal Lens","description":"Antidiagonal completions score as if the line were 2 cells longer. Short antidiags become real rewards.","rarity":1,"effect_type":17,"magnitude":2.0,"target_color":0,"line_index":-1,"icon":"res://resources/icons/fontawesome/antidiagonal_lens.svg"},
+    {"basename":"aprenent.tres","relic_name":"Auto-Place 2","description":"At the start of each draft, draws 2 random shards from the bag and places each into a random valid pattern line. Tiles with no valid home are returned to the discard.","rarity":1,"effect_type":7,"magnitude":2.0,"target_color":0,"line_index":-1,"icon":"res://resources/icons/fontawesome/aprenent.svg"},
+    {"basename":"arna_cendrosa.tres","relic_name":"Random Infection","description":"Marks a random Wall slot. When triggered, every neighbouring slot permanently gains x2 score.","rarity":0,"effect_type":3,"magnitude":0.0,"target_color":0,"grant_modifier":{"kind":2,"magnitude":1.0,"display_label":"infect","badge_color":[0.74,0.55,0.85,1.0]},"icon":"res://resources/icons/fontawesome/arna_cendrosa.svg"},
+    {"basename":"astrolabi.tres","relic_name":"Chosen x2 Score","description":"Choose a Wall slot. Placements there gain x2 score.","rarity":0,"effect_type":4,"magnitude":0.0,"target_color":0,"grant_modifier":{"kind":0,"magnitude":1.0,"display_label":"x2","badge_color":[1.0,0.95,0.55,1.0]},"icon":"res://resources/icons/fontawesome/astrolabi.svg"},
+    {"basename":"atzar.tres","relic_name":"+3 Random Doubles","description":"Adds 3 double shards of a random color to the discard. Doubles take two slots in a pattern line but compress to fit a 1-slot row.","rarity":0,"effect_type":10,"magnitude":3.0,"target_color":0,"line_index":-1,"icon":"res://resources/icons/fontawesome/atzar.svg"},
+    {"basename":"aurifex.tres","relic_name":"Aurifex","description":"10% of every wall-line completion bonus is paid out in shillings (floored). Stacks per copy.","rarity":1,"effect_type":19,"magnitude":0.1,"target_color":0,"line_index":-1,"icon":"res://resources/icons/fontawesome/aurifex.svg"},
+    {"basename":"besso.tres","relic_name":"+4 Doubles (Pick Color)","description":"Choose a color. Adds 4 double shards of that color to the discard. Doubles take two slots in a pattern line but compress to fit a 1-slot row.","rarity":1,"effect_type":10,"magnitude":4.0,"target_color":-1,"line_index":-1,"icon":"res://resources/icons/fontawesome/besso.svg"},
+    {"basename":"capitell.tres","relic_name":"Shrink Bottom Row to 4","description":"Permanently shrinks the 6-tile pattern line to 4 slots. Faster completions on the longest row, lower scoring ceiling.","rarity":1,"effect_type":7,"magnitude":4.0,"target_color":0,"line_index":5,"line_index_2":-1,"magnitude_2":0.0,"icon":"res://resources/icons/fontawesome/capitell.svg"},
+    {"basename":"chainmaker.tres","relic_name":"Placement +2 Mult","description":"+2 mult on every placement. Stacks with additional copies.","rarity":0,"effect_type":1,"magnitude":2.0,"target_color":0,"icon":"res://resources/icons/fontawesome/chainmaker.svg"},
+    {"basename":"cobalt_depths.tres","relic_name":"Cobalt +5","description":"+5 base points to every Cobalt placement, for the rest of the run. Stacks with additional copies.","rarity":0,"effect_type":0,"magnitude":1.0,"target_color":1,"icon":"res://resources/icons/fontawesome/cobalt_depths.svg"},
+    {"basename":"compass_rose.tres","relic_name":"Compass Rose","description":"Row line-completion bonuses gain +0.5x. Columns and antidiagonals are unaffected.","rarity":1,"effect_type":23,"magnitude":0.5,"target_color":0,"line_index":0,"icon":"res://resources/icons/fontawesome/compass_rose.svg"},
+    {"basename":"counterweight.tres","relic_name":"Counterweight","description":"Your combo persists across drafts within a round — only round-clear or game-over resets it.","rarity":1,"effect_type":12,"magnitude":1.0,"target_color":0,"line_index":-1,"icon":"res://resources/icons/fontawesome/counterweight.svg"},
+    {"basename":"crimson_fury.tres","relic_name":"Crimson +5","description":"+5 base points to every Crimson placement, for the rest of the run. Stacks with additional copies.","rarity":0,"effect_type":0,"magnitude":1.0,"target_color":3,"icon":"res://resources/icons/fontawesome/crimson_fury.svg"},
+    {"basename":"emerald_veil.tres","relic_name":"Emerald +5","description":"+5 base points to every Emerald placement, for the rest of the run. Stacks with additional copies.","rarity":0,"effect_type":0,"magnitude":1.0,"target_color":4,"icon":"res://resources/icons/fontawesome/emerald_veil.svg"},
+    {"basename":"encunyador.tres","relic_name":"Chosen +$3","description":"Choose a Wall slot. Placements there award +3 coins.","rarity":0,"effect_type":4,"magnitude":0.0,"target_color":0,"grant_modifier":{"kind":1,"magnitude":3.0,"display_label":"+$3","badge_color":[0.98,0.83,0.32,1.0]},"icon":"res://resources/icons/fontawesome/encunyador.svg"},
+    {"basename":"espurgador.tres","relic_name":"Espurgador","description":"Choose a color. 3 shards of that color are permanently removed from the bag.","rarity":2,"effect_type":28,"magnitude":3.0,"target_color":-1,"line_index":-1,"line_index_2":-1,"magnitude_2":0.0},
+    {"basename":"espurnejant.tres","relic_name":"Espurnejant","description":"A random Wall slot ignites. When you place there, every filled neighbour re-scores once. One-shot.","rarity":1,"effect_type":3,"magnitude":0.0,"target_color":0,"grant_modifier":{"kind":4,"magnitude":1.0,"display_label":"↯","badge_color":[1.0,0.55,0.2,1.0]},"line_index":-1,"line_index_2":-1,"magnitude_2":0.0},
+    {"basename":"hourglass.tres","relic_name":"Hourglass","description":"Whenever you fill the entire pyramid (Vadosa!), this draft is refunded. Stacks per copy.","rarity":2,"effect_type":21,"magnitude":1.0,"target_color":0,"line_index":-1,"icon":"res://resources/icons/fontawesome/hourglass.svg"},
+    {"basename":"keystone.tres","relic_name":"Line +2 Mult","description":"+2 mult on every completed line (row, column, or antidiagonal). Stacks with additional copies.","rarity":0,"effect_type":2,"magnitude":2.0,"target_color":0,"icon":"res://resources/icons/fontawesome/keystone.svg"},
+    {"basename":"lantern_keeper.tres","relic_name":"Lantern-Keeper","description":"Your global multiplier reads +0.1 for every empty pattern line. Reward wide-and-shallow play.","rarity":1,"effect_type":15,"magnitude":0.1,"target_color":0,"line_index":-1,"icon":"res://resources/icons/fontawesome/lantern_keeper.svg"},
+    {"basename":"lent_roser.tres","relic_name":"Chosen x3 Score","description":"Choose a Wall slot. Placements there gain x3 score.","rarity":0,"effect_type":4,"magnitude":0.0,"target_color":0,"grant_modifier":{"kind":0,"magnitude":2.0,"display_label":"x3","badge_color":[1.0,0.78,0.86,1.0]},"icon":"res://resources/icons/fontawesome/lent_roser.svg"},
+    {"basename":"llavor_cobalt.tres","relic_name":"+3 Cobalt Doubles","description":"Adds 3 double cobalt shards to the discard. Doubles take two slots in a pattern line but compress to fit a 1-slot row.","rarity":0,"effect_type":10,"magnitude":3.0,"target_color":1,"line_index":-1,"icon":"res://resources/icons/fontawesome/llavor_cobalt.svg"},
+    {"basename":"mendicant.tres","relic_name":"Mendicant","description":"While you hold 5 or fewer shillings, your global score multiplier reads +1.0. All-in builds love it.","rarity":2,"effect_type":24,"magnitude":1.0,"target_color":0,"line_index":-1,"icon":"res://resources/icons/fontawesome/mendicant.svg"},
+    {"basename":"or_batut.tres","relic_name":"Random +$2","description":"Marks a random Wall slot. Placements there award +2 coins.","rarity":0,"effect_type":3,"magnitude":0.0,"target_color":0,"grant_modifier":{"kind":1,"magnitude":2.0,"display_label":"+$2","badge_color":[0.98,0.83,0.32,1.0]},"icon":"res://resources/icons/fontawesome/or_batut.svg"},
+    {"basename":"pedra_iris.tres","relic_name":"+5 Wild Shards","description":"Adds 5 wild shards to the bag. Wilds ride along when you draft any color from a cutting table and adopt that color when the line completes.","rarity":1,"effect_type":5,"magnitude":5.0,"target_color":0,"icon":"res://resources/icons/fontawesome/pedra_iris.svg"},
+    {"basename":"primer_llampec.tres","relic_name":"First Draw Wild","description":"For the next round only: the very first shard placed on a cutting table at the start of each draft becomes a wild.","rarity":1,"effect_type":6,"magnitude":1.0,"target_color":0,"icon":"res://resources/icons/fontawesome/primer_llampec.svg"},
+    {"basename":"pyrelight.tres","relic_name":"Pyrelight","description":"Choose a Wall slot. When you place there, every filled neighbour re-scores once. One-shot.","rarity":2,"effect_type":4,"magnitude":0.0,"target_color":0,"grant_modifier":{"kind":4,"magnitude":1.0,"display_label":"↯","badge_color":[1.0,0.5,0.15,1.0]},"icon":"res://resources/icons/fontawesome/pyrelight.svg","line_index":-1},
+    {"basename":"refraccio.tres","relic_name":"Refracció","description":"Cobalt and Emerald placements also fill the point-symmetric Wall slot for free, scoring fully.","rarity":3,"effect_type":27,"magnitude":0.0,"target_color":0,"line_index":-1,"line_index_2":-1,"magnitude_2":0.0},
+    {"basename":"remenar.tres","relic_name":"+2 Flips per Round","description":"+2 flips per round.","rarity":0,"effect_type":11,"magnitude":2.0,"target_color":0,"line_index":-1,"icon":"res://resources/icons/fontawesome/remenar.svg"},
+    {"basename":"rose_memory.tres","relic_name":"Rose +5","description":"+5 base points to every Rose placement, for the rest of the run. Stacks with additional copies.","rarity":0,"effect_type":0,"magnitude":1.0,"target_color":6,"icon":"res://resources/icons/fontawesome/rose_memory.svg"},
+    {"basename":"tidewatcher.tres","relic_name":"Tidewatcher","description":"Each time the discard reshuffles back into the bag, gain a permanent +0.10× to the global multiplier.","rarity":0,"effect_type":25,"magnitude":0.10,"target_color":0,"line_index":-1,"line_index_2":-1,"magnitude_2":0.0},
+    {"basename":"tithing_coin.tres","relic_name":"Tithing Coin","description":"Each completed pattern line pays out 1 shilling. Stacks per copy.","rarity":0,"effect_type":16,"magnitude":1.0,"target_color":0,"line_index":-1,"icon":"res://resources/icons/fontawesome/tithing_coin.svg"},
+    {"basename":"tracadolc.tres","relic_name":"Tracadolç","description":"+0.5× placement multiplier per current combo. Stacks with adjacency mult.","rarity":2,"effect_type":26,"magnitude":0.5,"target_color":0,"line_index":-1,"line_index_2":-1,"magnitude_2":0.0},
+    {"basename":"vidre_bisat.tres","relic_name":"Random x2 Score","description":"Imbues a random Wall slot with x2 score. The bonus is added to that placement's multiplier.","rarity":0,"effect_type":3,"magnitude":0.0,"target_color":0,"grant_modifier":{"kind":0,"magnitude":1.0,"display_label":"x2","badge_color":[1.0,0.95,0.55,1.0]},"icon":"res://resources/icons/fontawesome/vidre_bisat.svg"},
+    {"basename":"vintners_press.tres","relic_name":"Vintner's Press","description":"The first cutting table you draft from each draft duplicates its remainder onto the next table. Duplicates are removed at end of draft.","rarity":2,"effect_type":22,"magnitude":0.0,"target_color":0,"line_index":-1,"icon":"res://resources/icons/fontawesome/vintners_press.svg"},
+    {"basename":"violet_echo.tres","relic_name":"Violet +5","description":"+5 base points to every Violet placement, for the rest of the run. Stacks with additional copies.","rarity":0,"effect_type":0,"magnitude":1.0,"target_color":5,"icon":"res://resources/icons/fontawesome/violet_echo.svg"},
+    {"basename":"wayfarer.tres","relic_name":"Wayfarer","description":"Pick 1 of 3 relics from the Common/Uncommon pool and add it to your collection. Wayfarer is consumed on use.","rarity":0,"effect_type":20,"magnitude":0.0,"target_color":0,"line_index":-1,"icon":"res://resources/icons/fontawesome/wayfarer.svg"},
+    {"basename":"wide_table.tres","relic_name":"Wide Table","description":"Cutting tables hold 1 extra shard each draft. Stacks per copy.","rarity":1,"effect_type":13,"magnitude":1.0,"target_color":0,"line_index":-1,"icon":"res://resources/icons/fontawesome/wide_table.svg"}
+  ],
+  "effect_type_enum": {
+    "0":"BOOST_COLOR","1":"ADD_MULT_ON_ADJACENCY","2":"ADD_MULT_ON_LINE","3":"PLACE_MODIFIER_RANDOM",
+    "4":"PLACE_MODIFIER_CHOSEN","5":"GRANT_WILD_TILES","6":"FIRST_DRAW_WILD","7":"SHRINK_PATTERN_LINE",
+    "8":"AUTO_PLACE_RANDOM","9":"EXTRA_DRAFTS","10":"GRANT_DOUBLE_TILES","11":"EXTRA_FLIPS",
+    "12":"COMBO_DECAY_PROTECT","13":"TABLE_CAPACITY_BONUS","14":"CURRENCY_THRESHOLD_MULT",
+    "15":"BONUS_MULT_PER_EMPTY_LINE","16":"BONUS_MONEY_ON_LINE","17":"ANTIDIAG_LENGTH_BONUS",
+    "18":"EXTRA_SHOP_OFFERING","19":"LINE_COMPLETION_TO_CURRENCY","20":"RELIC_CHOICE_ON_PURCHASE",
+    "21":"EXTRA_DRAFT_ON_VADOSA","22":"DOUBLE_REMAINDER","23":"AXIS_LINE_MULT","24":"BONUS_MULT_WHEN_POOR",
+    "25":"ON_BAG_RESHUFFLE_MULT","26":"COMBO_PLACEMENT_MULT","27":"SYMMETRY_PLACEMENT","28":"PURGE_COLOR"
+  },
+  "wall_modifier_kind_enum": {
+    "0":"SCORE_MULT","1":"BONUS_MONEY","2":"INFECTION","3":"BONUS_BASE_POINTS","4":"IGNITE"
+  },
+  "glass_color_type_enum": {
+    "0":"NONE","1":"COBALT","2":"AMBER","3":"CRIMSON","4":"EMERALD","5":"VIOLET","6":"ROSE","7":"WILD"
+  },
+  "glass_color_hex": {
+    "1":"#3b6bcf","2":"#e4a437","3":"#c8342e","4":"#2e9d6d","5":"#7a4cc2","6":"#d97aa3"
+  },
+  "rarity_meta": {
+    "0":{"name":"Common","price":5,"weight":70},
+    "1":{"name":"Uncommon","price":7,"weight":22},
+    "2":{"name":"Rare","price":10,"weight":7},
+    "3":{"name":"Legendary","price":15,"weight":1}
+  }
+}
+</script>
+
+<script>
+// Snapshot of resources/items/relics/*.tres — regenerate manually when relics change.
+(function () {
+  const DATA = JSON.parse(document.getElementById('relics-data').textContent);
+  const root = document.getElementById('root');
+  const totals = document.getElementById('totals');
+  const effectName = (id) => DATA.effect_type_enum[String(id)] || `UNKNOWN_${id}`;
+  const kindName = (id) => DATA.wall_modifier_kind_enum[String(id)] || `KIND_${id}`;
+  const colorName = (id) => DATA.glass_color_type_enum[String(id)] || `?`;
+
+  // Group by rarity.
+  const groups = { 0: [], 1: [], 2: [], 3: [] };
+  for (const r of DATA.relics) (groups[r.rarity] || (groups[r.rarity] = [])).push(r);
+  for (const k in groups) groups[k].sort((a, b) => a.relic_name.localeCompare(b.relic_name));
+
+  // Totals header.
+  for (const r of [0, 1, 2, 3]) {
+    const meta = DATA.rarity_meta[r];
+    const pill = document.createElement('span');
+    pill.className = 'pill';
+    pill.innerHTML = `<b>${groups[r].length}</b> ${meta.name} <span style="color:var(--ink-faint)">· $${meta.price}</span>`;
+    totals.appendChild(pill);
+  }
+
+  function chip(text, cls = '') {
+    const el = document.createElement('span');
+    el.className = 'chip' + (cls ? ' ' + cls : '');
+    el.innerHTML = text;
+    return el;
+  }
+
+  function colorSwatch(id) {
+    const sw = document.createElement('span');
+    sw.className = 'swatch' + (id === 7 ? ' wild' : '');
+    if (id >= 1 && id <= 6) sw.style.background = DATA.glass_color_hex[String(id)];
+    return sw;
+  }
+
+  function rgbaArray(arr) {
+    if (!arr || arr.length < 3) return '#888';
+    const r = Math.round(arr[0] * 255), g = Math.round(arr[1] * 255), b = Math.round(arr[2] * 255);
+    const a = arr.length >= 4 ? arr[3] : 1;
+    return `rgba(${r}, ${g}, ${b}, ${a})`;
+  }
+
+  function fmtMagnitude(m) {
+    if (m === 0 || m == null) return null;
+    if (Number.isInteger(m)) return `×${m}`;
+    return `×${m.toFixed(2).replace(/\.?0+$/, '')}`;
+  }
+
+  function renderRelic(r) {
+    const art = document.createElement('article');
+    art.className = `relic r${r.rarity}`;
+
+    // Title.
+    const title = document.createElement('div');
+    title.className = 'title';
+    const name = document.createElement('span');
+    name.className = 'name';
+    name.textContent = r.relic_name;
+    const base = document.createElement('span');
+    base.className = 'basename';
+    base.textContent = r.basename;
+    title.appendChild(name);
+    title.appendChild(base);
+    art.appendChild(title);
+
+    // Chips (rarity + effect + magnitude + target color).
+    const chips = document.createElement('div');
+    chips.className = 'chips';
+    const rmeta = DATA.rarity_meta[r.rarity];
+    chips.appendChild(chip(`${rmeta.name} · $${rmeta.price}`, `rarity r${r.rarity}`));
+    chips.appendChild(chip(`<code>${effectName(r.effect_type)}</code>`));
+    const mag = fmtMagnitude(r.magnitude);
+    if (mag) chips.appendChild(chip(mag));
+
+    // Target color.
+    if (r.target_color === -1) {
+      chips.appendChild(chip('pick at purchase'));
+    } else if (r.target_color >= 1 && r.target_color <= 7) {
+      const c = chip(colorName(r.target_color).toLowerCase());
+      c.prepend(colorSwatch(r.target_color));
+      chips.appendChild(c);
+    }
+
+    // Line indices.
+    if (r.line_index != null && r.line_index >= 0) chips.appendChild(chip(`line ${r.line_index}`));
+    if (r.line_index_2 != null && r.line_index_2 >= 0) chips.appendChild(chip(`line ${r.line_index_2}`));
+
+    art.appendChild(chips);
+
+    // Description.
+    const desc = document.createElement('div');
+    desc.className = 'desc';
+    desc.textContent = r.description;
+    art.appendChild(desc);
+
+    // Grant modifier.
+    if (r.grant_modifier) {
+      const m = r.grant_modifier;
+      const box = document.createElement('div');
+      box.className = 'mod';
+      const glyph = document.createElement('span');
+      glyph.className = 'glyph';
+      glyph.textContent = m.display_label || '·';
+      glyph.style.color = rgbaArray(m.badge_color);
+      box.appendChild(glyph);
+      const sw = document.createElement('span');
+      sw.className = 'swatch';
+      sw.style.background = rgbaArray(m.badge_color);
+      box.appendChild(sw);
+      const lab = document.createElement('span');
+      lab.innerHTML = `grants <code>${kindName(m.kind)}</code> ${fmtMagnitude(m.magnitude) || ''}`;
+      box.appendChild(lab);
+      art.appendChild(box);
+    }
+
+    // Icon path footnote.
+    if (r.icon) {
+      const ic = document.createElement('div');
+      ic.className = 'icon';
+      ic.textContent = r.icon;
+      art.appendChild(ic);
+    }
+
+    return art;
+  }
+
+  for (const r of [0, 1, 2, 3]) {
+    if (groups[r].length === 0) continue;
+    const section = document.createElement('section');
+    section.className = 'group';
+    const h2 = document.createElement('h2');
+    h2.textContent = `${DATA.rarity_meta[r].name} — ${groups[r].length}`;
+    section.appendChild(h2);
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    for (const relic of groups[r]) grid.appendChild(renderRelic(relic));
+    section.appendChild(grid);
+    root.appendChild(section);
+  }
+})();
+</script>
+</body>
+</html>
