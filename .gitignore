@@ -1,0 +1,13 @@
+android/
+build/
+.godot/
+.import/
+export_credentials.cfg
+*.apk
+*.keystore
+*.log
+*.bak
+old_gdscript_project/
+addons/
+reports/
+.claude/scheduled_tasks.lock
